@@ -136,7 +136,7 @@
   <tr><td>Supabase</td><td>Account, profile, booking, message, and waitlist data</td><td>Database, sign-in, and file storage</td></tr>
   <tr><td>Stripe</td><td>Payment details, transaction amounts, and the identity and bank information providers give Stripe</td><td>Payment processing, payouts, fraud prevention, and identity verification for providers</td></tr>
   <tr><td>Apple</td><td>Device tokens and notification content</td><td>Push notification delivery</td></tr>
-  <tr><td>Anthropic</td><td>The text of your search queries, and the text of chat messages when someone in the chat turns on translation</td><td>Understanding plain-language searches and translating messages</td></tr>
+  <tr><td>Anthropic</td><td>The text of your search queries, along with the public list of providers they are matched against (names, job titles, short bios, areas served, and services with prices), and the text of chat messages when someone in the chat turns on translation</td><td>Understanding plain-language searches and translating messages</td></tr>
   <tr><td>A text messaging provider (only if we offer texts and you agree to them)</td><td>Your phone number and the text of messages we send you</td><td>Sending the texts you have agreed to receive</td></tr>
   <tr><td>Google (Workspace)</td><td>Emails you send to our support and contact addresses</td><td>Email for customer support</td></tr>
   <tr><td>GitHub and Google Fonts</td><td>IP address and browser information of website visitors</td><td>Hosting dorvora.me and loading its fonts</td></tr>
@@ -163,7 +163,7 @@
 
 <p>Dorvora's search lets you describe what you need in plain language. To understand those searches, the text you type is sent to Anthropic's Claude API, which returns a structured reading of it, such as the type of service and any date or time you mentioned.</p>
 
-<p>For a search, only the search text itself is sent. Your name, email, account ID, and booking history are not included, so please don't type personal details into the search bar. Under Anthropic's commercial terms, data sent through its API is not used to train its models. If this service is unavailable, Dorvora falls back to keyword matching and your search still works.</p>
+<p>For a search, we send the text you typed along with the public list of providers it is matched against: each provider's name, job title, the first part of their bio, the area they serve, and their services with prices and lengths. This is the same information anyone can see in the app. Your name, email, account ID, and booking history are not included, so please don't type personal details into the search bar. Under Anthropic's commercial terms, data sent through its API is not used to train its models. If this service is unavailable, Dorvora falls back to keyword matching and your search still works.</p>
 
 <p>We do not use automated decision-making that has legal or similarly significant effects on you. Search ranking and plan limits are applied automatically, but account suspensions and report decisions are reviewed by a person.</p>
 
