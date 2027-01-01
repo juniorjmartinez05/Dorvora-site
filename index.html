@@ -236,6 +236,10 @@
             <label class="radio"><input type="radio" name="role" value="customer" checked> booking</label>
             <label class="radio"><input type="radio" name="role" value="provider"> a provider</label>
           </fieldset>
+          <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+            <label for="dv-note">Leave this empty</label>
+            <input type="text" id="dv-note" name="dv_note" tabindex="-1" autocomplete="off">
+          </div>
           <button type="submit" class="btn" id="submit-btn">Save my spot</button>
           <p class="msg" id="msg" role="status" aria-live="polite"></p>
         </form>
@@ -305,6 +309,8 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 const form = document.getElementById("waitlist-form");
 const msg  = document.getElementById("msg");
 const btn  = document.getElementById("submit-btn");
+/* Bot check: people take a few seconds to fill the form; bots fill the hidden field. The server checks both. */
+const openedAt = Date.now();
 
 /* Tear the stub off along the dashed line, show the slogan, punch the ticket. */
 function showSaved(label) {
@@ -340,23 +346,35 @@ form.addEventListener("submit", async (e) => {
   btn.textContent = "Saving…";
 
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/join_waitlist`, {
       method: "POST",
       headers: {
         "apikey": SUPABASE_ANON,
         "Authorization": `Bearer ${SUPABASE_ANON}`,
-        "Content-Type": "application/json",
-        "Prefer": "return=minimal"
+        "Content-Type": "application/json"
       },
-      body: JSON.stringify({ email, role })
+      body: JSON.stringify({
+        p_email: email,
+        p_role: role,
+        p_hp: document.getElementById("dv-note").value,
+        p_ms: Date.now() - openedAt
+      })
     });
+    if (!res.ok) throw new Error(await res.text());
+    const result = await res.json();
 
-    if (res.ok) {
+    if (result === "ok") {
       showSaved("You're on the list");
-    } else if (res.status === 409) {
+    } else if (result === "already") {
       showSaved("You're already on the list");
+    } else if (result === "invalid") {
+      msg.className = "msg err";
+      msg.textContent = "That email doesn't look right. Check it and try again.";
+    } else if (result === "slow_down") {
+      msg.className = "msg err";
+      msg.textContent = "Too many tries from this connection. Wait a bit and try again, or email support@dorvora.me.";
     } else {
-      throw new Error(await res.text());
+      throw new Error("Unexpected reply: " + result);
     }
   } catch (err) {
     msg.className = "msg err";
