@@ -310,6 +310,18 @@ const openedAt = Date.now();
 /* Tear the stub off along the dots, show the slogan, punch the ticket. */
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
+/* on phones the halves stack: size the foil to the whole ticket so it reads as one sheet */
+(() => {
+  const stub = document.querySelector(".stub");
+  const copy = stub && stub.querySelector(".stub-copy");
+  if (!copy || !("ResizeObserver" in window)) return;
+  const fit = () => {
+    stub.style.setProperty("--stub-h", stub.offsetHeight + "px");
+    stub.style.setProperty("--copy-h", copy.offsetHeight + "px");
+  };
+  new ResizeObserver(fit).observe(stub);
+})();
+
 /* a glint runs across the foil once, the first time the ticket comes into view */
 (() => {
   const stub = document.querySelector(".stub");

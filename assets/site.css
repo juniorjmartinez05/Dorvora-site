@@ -484,6 +484,10 @@ h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;color:var(--head);let
     -webkit-mask-composite:source-in;mask-composite:intersect;
   }
   .stub-form{margin:-1px 0 0;}
+  /* one sheet of foil across both halves: the script sets --stub-h and --copy-h */
+  .stub-copy{background-size:100% var(--stub-h,100%);background-position:0 0;box-shadow:inset 0 1px 0 rgb(255 255 255 / .55);}
+  .stub-form{background-size:100% var(--stub-h,100%);background-position:0 calc(var(--copy-h,0px) * -1);box-shadow:inset 0 -1px 0 rgb(80 56 10 / .25);}
+  .fly .stub-form{background-size:100% 100%;background-position:0 0;}
   .stub-form,.fly .fly-back{
     border-radius:0 0 10px 10px;background-size:100% 100%;
     -webkit-mask:
